@@ -134,6 +134,7 @@ td.namecell{min-width:125px!important;width:133px!important;max-width:161px!impo
 .finance-table td .finance-cell-scroll{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;scrollbar-color:var(--theme-accent,#1688ff) transparent;padding:2px 1px}
 .finance-table td .finance-cell-scroll.long-text{min-width:90px}
 .finance-table td .finance-cell-scroll.money-cell{min-width:96px}
+.finance-table thead th[data-finance-sortable="true"]{cursor:pointer;user-select:none;white-space:nowrap}.finance-table thead th[data-finance-sortable="true"]:hover{filter:brightness(1.2)}.finance-sort-indicator{display:inline-block;margin-left:5px;opacity:.65;font-size:10px}.finance-table thead th[aria-sort="ascending"] .finance-sort-indicator,.finance-table thead th[aria-sort="descending"] .finance-sort-indicator{opacity:1;color:var(--theme-accent,#1688ff);font-weight:900}.finance-table thead th.finance-default-sort{background:color-mix(in srgb,var(--theme-accent,#1688ff) 20%,transparent);box-shadow:inset 0 -3px 0 var(--theme-accent,#1688ff);font-weight:900}.finance-table thead th.finance-default-sort::after{content:" · A";font-size:11px;font-weight:900;color:var(--theme-accent,#1688ff)}.finance-table .finance-title-reset{cursor:pointer;transition:color .15s}.finance-table .finance-title-reset:hover{color:var(--theme-accent,#1688ff);text-decoration:underline;text-decoration-style:dotted}.finance-total-row th{font-weight:900;border-top:2px solid var(--theme-accent,#1688ff)}
 .finance-transfer{grid-template-columns:minmax(0,1fr) minmax(105px,auto)}
 .finance-transfer strong{white-space:nowrap;text-align:right}
 #cellLongTooltip{position:fixed;z-index:3000;display:none;max-width:min(88vw,620px);max-height:45vh;overflow:auto;white-space:normal;overflow-wrap:anywhere;padding:10px 13px;border:1px solid var(--theme-accent,#1688ff);border-radius:9px;background:var(--theme-panel,#0a1b2e);color:var(--theme-text,#e5f1ff);box-shadow:0 10px 35px #0009;font-size:13px;line-height:1.45;pointer-events:none}
@@ -165,10 +166,22 @@ td.namecell{min-width:125px!important;width:133px!important;max-width:161px!impo
 .career-setting-item{border:1px solid var(--theme-line);background:var(--theme-panel2);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:6px}
 .career-setting-item label{font-weight:700;font-size:13px;color:var(--theme-text)}
 .career-setting-item input{width:100%;font-weight:700}
-/* Platová FPP — podiel miezd na pôvodnom sezónnom rozpočte. */
+/* Platová FPP — platy voči pôvodnému rozpočtu navýšenému o príjmy z predajov. */
 .salary-fpp-good{color:#28d89a!important;font-weight:800}
 .salary-fpp-warning{color:#ffbd59!important;font-weight:800}
 .salary-fpp-danger{color:#ff647c!important;font-weight:900}
+
+.budget-edit-trigger{display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:1px solid var(--theme-accent,#1688ff);border-radius:8px;padding:7px 10px;background:color-mix(in srgb,var(--theme-accent,#1688ff) 12%,var(--theme-panel,#0a1b2e));color:var(--theme-text,#e5f1ff);font-weight:800;white-space:nowrap}
+.budget-edit-trigger:hover{filter:brightness(1.18)}.budget-edit-trigger .budget-edit-icon{font-size:15px}
+.budget-modal-overlay{position:fixed;inset:0;z-index:4000;background:#000a;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.budget-modal{width:min(560px,96vw);max-height:92vh;overflow:auto;background:var(--theme-panel,#0a1b2e);color:var(--theme-text,#e5f1ff);border:1px solid var(--theme-accent,#1688ff);border-radius:15px;padding:17px;box-shadow:0 20px 70px #0009}
+.budget-modal h2{margin:0 0 5px;font-size:19px}.budget-modal .budget-subtitle{margin:0 0 14px;color:var(--theme-muted,#9fb2cc);font-size:12px}
+.budget-modal-grid{display:grid;grid-template-columns:1fr minmax(130px,190px);gap:10px 12px;align-items:center}
+.budget-modal-grid label{font-size:13px;font-weight:750}.budget-modal-grid input,.budget-modal-grid select{width:100%;min-width:0;background:var(--theme-input,#061525);color:var(--theme-text,#e5f1ff);border:1px solid var(--theme-line,#17476b);border-radius:8px;padding:9px}
+.budget-preview{margin-top:14px;border:1px solid var(--theme-line,#17476b);border-radius:10px;padding:11px;background:var(--theme-panel2,#081a2b)}.budget-preview-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:12px}.budget-preview-row.total{border-top:1px solid var(--theme-accent,#1688ff);margin-top:5px;padding-top:8px;font-weight:900;font-size:14px}
+.budget-modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}.budget-modal-actions button{border:1px solid var(--theme-line,#17476b);border-radius:8px;padding:9px 13px;background:var(--theme-panel2,#081a2b);color:var(--theme-text,#e5f1ff);font-weight:800;cursor:pointer}.budget-modal-actions button.primary{background:var(--theme-accent,#1688ff);color:#fff;border-color:transparent}
+.budget-help{font-size:11px;line-height:1.45;color:var(--theme-muted,#9fb2cc);margin-top:10px}
+@media(max-width:520px){.budget-modal-grid{grid-template-columns:1fr}.budget-modal-grid label{margin-top:4px}}
 </style>
 </head>
 <body>
@@ -195,17 +208,17 @@ td.namecell{min-width:125px!important;width:133px!important;max-width:161px!impo
  <div class="panel" id="financialSummary">
   <h2>Finančný prehľad podľa sezóny</h2>
   <div id="financialRows" class="bottom"></div>
-  <div class="finance-guide"><strong>Ako čítať finančný prehľad podľa sezóny</strong><p>Každá karta predstavuje jednu sezónu v chronologickom poradí podľa nastavenia prvej sezóny a počtu sezón kariéry. Náklady na prestupy sčítavajú nákupné sumy hráčov, ktorých dátum príchodu patrí do danej sezóny. Náklady na platy sčítavajú platy hráčov v danej sezóne. Zisk z predaja zahŕňa predajnú sumu hráčov s odchodom v danej sezóne. Karta zobrazuje aj priemerné vážené hodnotenie tímu v danej sezóne. Platová FPP = náklady na platy ÷ pôvodný rozpočet × 100. Hodnota pod 70 % je zelená, 70,00–75,00 % oranžová a nad 75,00 % červená (75,01 % už červená). Bez zadaného kladného rozpočtu sa zobrazí pomlčka.</p></div>
+  <div class="finance-guide"><strong>Ako čítať finančný prehľad podľa sezóny</strong><p>Každá karta predstavuje jednu sezónu v chronologickom poradí podľa nastavenia prvej sezóny a počtu sezón kariéry. Náklady na prestupy sčítavajú nákupné sumy hráčov, ktorých dátum príchodu patrí do danej sezóny. Náklady na platy sčítavajú platy hráčov v danej sezóne. Zisk z predaja zahŕňa predajnú sumu hráčov s odchodom v danej sezóne. Karta zobrazuje aj priemerné vážené hodnotenie tímu v danej sezóne. Platová FPP = náklady na platy ÷ (pôvodný rozpočet + príjmy z predajov hráčov v danej sezóne) × 100. Nákupné výdavky na prestupy sa do tohto výpočtu nezapočítavajú. Hodnota pod 70 % je zelená, 70,00–75,00 % oranžová a nad 75,00 % červená (75,01 % už červená). Bez zadaného rozpočtu alebo bez kladného spoločného základu sa zobrazí pomlčka.</p></div>
  </div>
 </section>
 <section id="finance" class="hidden">
  <div class="panel">
   <h2>Prestupy, financie a výkonnostná ekonomika klubu</h2>
   <p class="muted">Kompletný finančný a výkonnostný rozbor kariéry vrátane vážených zápasových hodnotení (5.00 – 10.00), indexu hodnoty za peniaze, ceny za dobrý/elitný výkon a pokročilých analytických matíc.</p>
-  <div class="finance-controls"><span class="finance-note">Oba filtre sa uplatnia na všetky KPI, finančné tabuľky, rebríčky aj súhrnné výpočty. Pri voľbe „Iba príchody/odchody“ sa hráčska analytika počíta len z hráčov s príslušným prestupom v zvolenom rozsahu.</span><label class="muted">Prestupy <select id="financeTransferFilter" onchange="renderFinanceHub()"><option value="both">Príchody aj odchody</option><option value="in">Iba príchody</option><option value="out">Iba odchody</option></select></label><label class="muted">Sezóna <select id="financeSeasonFilter" onchange="renderFinanceHub()"></select></label></div>
+  <div class="finance-controls"><span class="finance-note">Oba filtre sa uplatnia na všetky KPI, finančné tabuľky, rebríčky aj súhrnné výpočty. Pri voľbe „Iba príchody/odchody“ sa hráčska analytika počíta len z hráčov s príslušným prestupom v zvolenom rozsahu.</span><label class="muted">Prestupy <select id="financeTransferFilter" onchange="renderFinanceHub()"><option value="both">Príchody aj odchody</option><option value="in">Iba príchody</option><option value="out">Iba odchody</option></select></label><label class="muted">Sezóna <select id="financeSeasonFilter" onchange="renderFinanceHub()"></select></label></div><p class="finance-note">Tip: kliknutím na ľubovoľnú hlavičku v tabuľke ju zoradíš podľa daného stĺpca. Ďalšie kliknutie zmení smer zoradenia.</p>
   <div id="financeKpis" class="finance-kpis"></div>
  </div>
- <div class="panel"><div class="finance-section-title"><h2>Sezónny rozpočet</h2><span class="muted">Rozpočet môžeš kedykoľvek upraviť</span></div><p class="finance-note">Zadaj pôvodný rozpočet pre každú sezónu. Zostatok = rozpočet − nákupy − platy + príjmy z predaja. Nezadaný rozpočet sa nepovažuje za nulu a jeho výsledok sa nevyhodnocuje.</p><div id="seasonBudgetTable" class="finance-table-wrap"></div><div class="finance-guide"><strong>Ako sa počíta rozpočet</strong><p>Rozpočet je počiatočný sezónny limit, ktorý zadávaš ručne. Od neho sa odpočítajú náklady na nákupy a zadané sezónne platy; príjmy z predaja sa pripočítajú späť. Čerpanie rozpočtu zobrazuje hrubé náklady (nákupy + platy) voči pôvodnému rozpočtu.</p></div></div>
+ <div class="panel"><div class="finance-section-title"><h2>Sezónny rozpočet</h2><span class="muted">Rozpočet môžeš kedykoľvek upraviť</span></div><p class="finance-note">Klikni na rozpočet sezóny alebo na ikonu úpravy a poskladaj ho zo sponzorov, ligových príjmov a európskej súťaže. Zostatok = výsledný rozpočet − nákupy − platy + príjmy z predaja. Nezadaný rozpočet sa nevyhodnocuje.</p><div id="seasonBudgetTable" class="finance-table-wrap"></div><div class="finance-guide"><strong>Ako sa počíta rozpočet</strong><p>Sponzori + liga (75 % TV práva, 25 % lístky) + európske TV práva podľa zvoleného výsledku + pevný príjem z európskych lístkov = pôvodný rozpočet. Od rozpočtu sa odpočítajú nákupy a platy; predaje sa pripočítajú späť. Čerpanie je hrubé náklady (nákupy + platy) voči výslednému rozpočtu. Staršie kariéry s jedným číselným rozpočtom zostávajú kompatibilné a prenesú pôvodnú hodnotu do položky Sponzori.</p></div></div>
  <div class="panel"><div class="finance-section-title"><h2>Finančný a výkonnostný vývoj po sezónach</h2><span class="muted">Rozpočet · nákupy · platy · predaje · zostatok · priemerné hodnotenie tímu</span></div><div id="financeSeasonTable" class="finance-table-wrap"></div></div>
  <div class="panel"><div class="finance-section-title"><h2>Prestupy sezónu po sezóne</h2><span class="muted">Dátumy sú odvodené zo zápisu sezóny / roku</span></div><div id="financeTransfers"></div></div>
  <div id="financeAnalysis"></div>
@@ -323,7 +336,7 @@ function blankPlayer(pos='CM',name=''){
 }
 function allData(){
  return {
-  version:5,
+  version:6,
   players:state.players,
   visible:state.visible,
   slotNames:state.slotNames,
@@ -390,7 +403,7 @@ function updateCareerSettings(){
  const oldSc=getSeasonCount();
  state.seasonCount=newSc;
  state.startYear=newSy;
- if(!Array.isArray(state.seasonBudgets))state.seasonBudgets=Array(MAX_SUPPORTED_SEASONS).fill(null);
+ state.seasonBudgets=normalizeBudgetArray(state.seasonBudgets);
  while(state.seasonBudgets.length<MAX_SUPPORTED_SEASONS)state.seasonBudgets.push(null);
  rebuildColumns();
  if(newSc>oldSc){
@@ -731,13 +744,62 @@ function playerRatingStats(p){
  };
 }
 
+const EURO_REVENUE_RULES={
+ ucl:{label:'Liga majstrov',tickets:6000000,tiers:[['group','Vypadnutie v skupinovej / ligovej fáze',20000000],['r32','Vypadnutie v 1/32 finále',36000000],['r16','Osemfinále',48000000],['qf','Štvrťfinále',60000000],['sf','Semifinále',72000000],['final','Finále (porazený finalista)',85000000],['winner','Víťaz Ligy majstrov',108000000]]},
+ el:{label:'Európska liga',tickets:3000000,tiers:[['group','Vypadnutie v skupinovej / ligovej fáze',4000000],['r32','Vypadnutie v 1/32 finále',9000000],['r16','Osemfinále',10000000],['qf','Štvrťfinále',11000000],['sf','Semifinále',13000000],['final','Finále (porazený finalista)',15000000],['winner','Víťaz Európskej ligy',18000000]]},
+ uecl:{label:'Konferenčná liga',tickets:2000000,tiers:[['group','Vypadnutie v skupinovej / ligovej fáze',2000000],['r32','Vypadnutie v 1/32 finále',4000000],['r16','Osemfinále',5000000],['qf','Štvrťfinále',6000000],['sf','Semifinále',7000000],['final','Finále (porazený finalista)',8000000],['winner','Víťaz Konferenčnej ligy',10000000]]}
+};
+function normalizeSeasonBudget(raw){
+ if(raw===null||raw===undefined||raw==='')return null;
+ if(typeof raw==='number'||typeof raw==='string'){const legacy=Math.max(0,moneyNumber(raw));return {sponsors:legacy,league:0,europeCompetition:'none',europeResult:'none'};}
+ if(typeof raw!=='object')return null;
+ const comp=EURO_REVENUE_RULES[raw.europeCompetition]?raw.europeCompetition:'none';
+ const tier=comp!=='none'&&EURO_REVENUE_RULES[comp].tiers.some(x=>x[0]===raw.europeResult)?raw.europeResult:'none';
+ return {sponsors:Math.max(0,moneyNumber(raw.sponsors)),league:Math.max(0,moneyNumber(raw.league)),europeCompetition:comp,europeResult:tier};
+}
+function seasonBudgetDetails(season){
+ const record=normalizeSeasonBudget(state.seasonBudgets?.[season-1]);
+ if(!record)return {record:null,hasBudget:false,sponsors:0,league:0,leagueTV:0,leagueTickets:0,europeTV:0,europeTickets:0,europeTotal:0,europeLabel:'—',total:0};
+ const leagueTV=record.league*0.75,leagueTickets=record.league*0.25;
+ const comp=EURO_REVENUE_RULES[record.europeCompetition],tier=comp?.tiers.find(x=>x[0]===record.europeResult);
+ const europeTV=tier?tier[2]:0,europeTickets=tier?comp.tickets:0;
+ const europeLabel=tier?`${comp.label} · ${tier[1]}`:'Bez európskej súťaže';
+ return {record,hasBudget:true,sponsors:record.sponsors,league:record.league,leagueTV,leagueTickets,europeTV,europeTickets,europeTotal:europeTV+europeTickets,europeLabel,total:record.sponsors+record.league+europeTV+europeTickets};
+}
+function normalizeBudgetArray(raw){return Array.from({length:MAX_SUPPORTED_SEASONS},(_,i)=>normalizeSeasonBudget(Array.isArray(raw)?raw[i]:null));}
+function budgetEditOptionMarkup(comp){
+ if(comp==='none')return '<option value="none">Bez európskej súťaže / bez príjmu</option>';
+ return EURO_REVENUE_RULES[comp].tiers.map(t=>`<option value="${t[0]}">${esc(t[1])} · ${fmtMoney(t[2])} TV práva</option>`).join('');
+}
+function budgetModalPreview(){
+ const sponsors=Math.max(0,moneyNumber(document.getElementById('budgetSponsors')?.value)),league=Math.max(0,moneyNumber(document.getElementById('budgetLeague')?.value));
+ const comp=document.getElementById('budgetEuropeComp')?.value||'none',result=document.getElementById('budgetEuropeResult')?.value||'none';
+ const leagueTV=league*0.75,leagueTickets=league*0.25,rule=EURO_REVENUE_RULES[comp],tier=rule?.tiers.find(t=>t[0]===result);
+ const europeTV=tier?tier[2]:0,europeTickets=tier?rule.tickets:0,total=sponsors+league+europeTV+europeTickets;
+ const preview=document.getElementById('budgetPreview');if(preview)preview.innerHTML=`<div class="budget-preview-row"><span>Sponzori</span><b>${fmtMoney(sponsors)}</b></div><div class="budget-preview-row"><span>TV práva z ligy (75 %)</span><b>${fmtMoney(leagueTV)}</b></div><div class="budget-preview-row"><span>Lístky z ligy (25 %)</span><b>${fmtMoney(leagueTickets)}</b></div><div class="budget-preview-row"><span>TV práva z Európy</span><b>${fmtMoney(europeTV)}</b></div><div class="budget-preview-row"><span>Lístky z Európy</span><b>${fmtMoney(europeTickets)}</b></div><div class="budget-preview-row total"><span>Výsledný pôvodný rozpočet</span><b>${fmtMoney(total)}</b></div>`;
+}
+function budgetEuropeChanged(){
+ const comp=document.getElementById('budgetEuropeComp')?.value||'none',sel=document.getElementById('budgetEuropeResult');if(!sel)return;
+ sel.innerHTML=budgetEditOptionMarkup(comp);sel.disabled=comp==='none';if(comp==='none')sel.value='none';budgetModalPreview();
+}
+function editSeasonBudget(season){
+ const current=normalizeSeasonBudget(state.seasonBudgets?.[season-1])||{sponsors:0,league:0,europeCompetition:'none',europeResult:'none'};
+ const modal=document.createElement('div');modal.className='budget-modal-overlay';modal.id='budgetModalOverlay';
+ modal.innerHTML=`<div class="budget-modal" role="dialog" aria-modal="true"><h2>Rozpočet · ${esc(seasonLabel(season))}</h2><p class="budget-subtitle">Rozpočet sa skladá z príjmov. Všetky zmeny sa uložia až po potvrdení.</p><div class="budget-modal-grid"><label for="budgetSponsors">Sponzori (€)</label><input id="budgetSponsors" type="number" min="0" step="any" value="${esc(current.sponsors)}" oninput="budgetModalPreview()" placeholder="0"><label for="budgetLeague">Príjmy z ligy (€)</label><input id="budgetLeague" type="number" min="0" step="any" value="${esc(current.league)}" oninput="budgetModalPreview()" placeholder="0"><label for="budgetEuropeComp">Európska súťaž</label><select id="budgetEuropeComp" onchange="budgetEuropeChanged()"><option value="none">Žiadna</option><option value="ucl">Liga majstrov</option><option value="el">Európska liga</option><option value="uecl">Konferenčná liga</option></select><label for="budgetEuropeResult">Dosiahnutý úspech</label><select id="budgetEuropeResult" onchange="budgetModalPreview()"></select></div><div id="budgetPreview" class="budget-preview"></div><p class="budget-help">Liga sa automaticky rozdelí na 75 % TV práva a 25 % lístky. Európske príjmy majú pevné odmeny podľa súťaže a výsledku; k odmene za TV práva sa pripočítajú lístky (LM 6 mil., EL 3 mil., KL 2 mil.).</p><div class="budget-modal-actions"><button onclick="clearSeasonBudget(${season})">Vymazať rozpočet</button><button onclick="closeSeasonBudgetModal()">Zrušiť</button><button class="primary" onclick="saveSeasonBudgetModal(${season})">Uložiť rozpočet</button></div></div>`;
+ document.body.append(modal);const compSel=document.getElementById('budgetEuropeComp'),resSel=document.getElementById('budgetEuropeResult');compSel.value=current.europeCompetition;resSel.innerHTML=budgetEditOptionMarkup(current.europeCompetition);resSel.disabled=current.europeCompetition==='none';resSel.value=current.europeResult;budgetModalPreview();modal.addEventListener('click',e=>{if(e.target===modal)closeSeasonBudgetModal()});
+}
+function closeSeasonBudgetModal(){document.getElementById('budgetModalOverlay')?.remove();}
+function clearSeasonBudget(season){if(!confirm(`Vymazať celý rozpočet pre sezónu ${seasonLabel(season)}?`))return;state.seasonBudgets[season-1]=null;autosave();closeSeasonBudgetModal();renderSeasonBudgets();renderFinancialSummary();if(currentSection==='finance')renderFinanceHub();}
+function saveSeasonBudgetModal(season){
+ const sponsors=Math.max(0,moneyNumber(document.getElementById('budgetSponsors')?.value)),league=Math.max(0,moneyNumber(document.getElementById('budgetLeague')?.value)),europeCompetition=document.getElementById('budgetEuropeComp')?.value||'none',europeResult=document.getElementById('budgetEuropeResult')?.value||'none';
+ state.seasonBudgets[season-1]={sponsors,league,europeCompetition,europeResult};autosave();closeSeasonBudgetModal();renderSeasonBudgets();renderFinancialSummary();if(currentSection==='finance')renderFinanceHub();
+}
+
 function seasonFinancials(season){
  const spend=state.players.reduce((n,p)=>n+(seasonIndex(p.arrival)===season?moneyNumber(p.price):0),0);
  const wages=state.players.reduce((n,p)=>n+moneyNumber(p['salary'+season]),0);
  const sales=state.players.reduce((n,p)=>n+(seasonIndex(p.departure,true)===season?moneyNumber(p.sale):0),0);
- const rawBudget=state.seasonBudgets?.[season-1];
- const hasBudget=rawBudget!==null&&rawBudget!==undefined&&rawBudget!==''&&Number.isFinite(Number(rawBudget));
- const budget=hasBudget?Math.max(0,Number(rawBudget)||0):null;
+ const budgetParts=seasonBudgetDetails(season),hasBudget=budgetParts.hasBudget,budget=hasBudget?budgetParts.total:null;
  const expenses=spend+wages;
  const remaining=hasBudget?budget-expenses+sales:null;
  const usage=hasBudget&&budget>0?expenses/budget*100:null;
@@ -754,8 +816,12 @@ function seasonFinancials(season){
 }
 function moneyToneClass(value){return Number(value)>0?'finance-positive':Number(value)<0?'finance-negative':'finance-neutral'}
 function salaryFppDisplay(financials){
- if(!financials.hasBudget||financials.budget<=0)return {value:'—',className:'finance-neutral'};
- const percentage=(financials.wages/financials.budget)*100;
+ if(!financials.hasBudget)return {value:'—',className:'finance-neutral'};
+ // FPP sa ráta iba z platov voči pôvodnému rozpočtu + príjmom z predajov.
+ // Výdavky na nákup hráčov sa do menovateľa ani čitateľa nezapočítavajú.
+ const availableFunds=financials.budget+financials.sales;
+ if(availableFunds<=0)return {value:'—',className:'finance-neutral'};
+ const percentage=(financials.wages/availableFunds)*100;
  const displayedPercentage=Math.round((percentage+Number.EPSILON)*100)/100;
  const className=displayedPercentage<70?'salary-fpp-good':displayedPercentage<=75?'salary-fpp-warning':'salary-fpp-danger';
  return {value:displayedPercentage.toFixed(2)+' %',className};
@@ -765,18 +831,12 @@ function renderFinancialSummary(){
  const sc=getSeasonCount();
  root.innerHTML=Array.from({length:sc},(_,i)=>{
   const x=seasonFinancials(i+1),remaining=x.hasBudget?fmtMoney(x.remaining):'Rozpočet nezadaný';
-  const tone=x.hasBudget?moneyToneClass(x.remaining):'finance-neutral';
+  const bp=seasonBudgetDetails(i+1),tone=x.hasBudget?moneyToneClass(x.remaining):'finance-neutral';
   const rClass=ratingClass(x.teamRating),fpp=salaryFppDisplay(x);
-  return `<div class="slot"><h3>${x.label}</h3><div>Pôvodný rozpočet: <b>${x.hasBudget?fmtMoney(x.budget):'—'}</b></div><div>Náklady na prestupy: <b>${fmtMoney(x.spend)}</b></div><div>Náklady na platy: <b>${fmtMoney(x.wages)}</b></div><div>Platová FPP: <b class="${fpp.className}">${fpp.value}</b></div><div>Zisk z predaja: <b class="finance-positive">${fmtMoney(x.sales)}</b></div><div>Zostatok rozpočtu: <b class="${tone}">${remaining}</b></div><div>Priemerné hodnotenie tímu: <b class="${rClass}">${fmtRating(x.teamRating)}</b> <span class="muted small">(${x.ratedMatches} záp.)</span></div></div>`;
+  return `<div class="slot"><h3>${x.label}</h3><div>Sponzori: <b>${x.hasBudget?fmtMoney(bp.sponsors):'—'}</b></div><div>Liga (TV práva / lístky): <b>${x.hasBudget?fmtMoney(bp.leagueTV)+' / '+fmtMoney(bp.leagueTickets):'—'}</b></div><div>Európa: <b>${x.hasBudget?esc(bp.europeLabel)+' · '+fmtMoney(bp.europeTV)+' / '+fmtMoney(bp.europeTickets):'—'}</b></div><div>Pôvodný rozpočet: <b>${x.hasBudget?fmtMoney(x.budget):'—'}</b></div><div>Náklady na prestupy: <b>${fmtMoney(x.spend)}</b></div><div>Náklady na platy: <b>${fmtMoney(x.wages)}</b></div><div>Platová FPP: <b class="${fpp.className}">${fpp.value}</b></div><div>Základ FPP (rozpočet + predaje): <b>${x.hasBudget?fmtMoney(x.budget+x.sales):'—'}</b></div><div>Zisk z predaja: <b class="finance-positive">${fmtMoney(x.sales)}</b></div><div>Zostatok rozpočtu: <b class="${tone}">${remaining}</b></div><div>Priemerné hodnotenie tímu: <b class="${rClass}">${fmtRating(x.teamRating)}</b> <span class="muted small">(${x.ratedMatches} záp.)</span></div></div>`;
  }).join('');
 }
-function updateSeasonBudget(season,value){
- if(!Array.isArray(state.seasonBudgets))state.seasonBudgets=Array(MAX_SUPPORTED_SEASONS).fill(null);
- const rawVal=String(value??'').trim();
- state.seasonBudgets[season-1]=rawVal===''?null:Math.max(0,moneyNumber(rawVal));
- autosave();renderSeasonBudgets();renderFinancialSummary();
- if(currentSection==='finance')renderFinanceHub();
-}
+function updateSeasonBudget(season){editSeasonBudget(season)}
 function renderSeasonBudgets(scope=financeFilterContext()){
  const root=document.getElementById('seasonBudgetTable');if(!root)return;
  const seasonNumbers=scope.selected===null?Array.from({length:scope.sc},(_,i)=>i+1):[scope.selected];
@@ -784,8 +844,10 @@ function renderSeasonBudgets(scope=financeFilterContext()){
  const totalBudgeted=rows.filter(x=>x.hasBudget).reduce((n,x)=>n+x.budget,0);
  const totalResult=rows.filter(x=>x.hasBudget).reduce((n,x)=>n+x.remaining,0);
  const budgetedRows=rows.filter(x=>x.hasBudget),budgetedCount=budgetedRows.length,totalExpenses=budgetedRows.reduce((n,x)=>n+x.expenses,0),totalSales=budgetedRows.reduce((n,x)=>n+x.sales,0),totalSpend=budgetedRows.reduce((n,x)=>n+x.spend,0),totalWages=budgetedRows.reduce((n,x)=>n+x.wages,0);
- const body=rows.map(x=>`<tr><td>${x.label}</td><td><input class="budget-input" type="number" min="0" step="any" inputmode="decimal" aria-label="Rozpočet ${x.label} v eurách" placeholder="Zadaj €" value="${x.hasBudget?esc(x.budget):''}" onchange="updateSeasonBudget(${x.season},this.value)"></td><td>${fmtMoney(x.spend)}</td><td>${fmtMoney(x.wages)}</td><td class="finance-positive">${fmtMoney(x.sales)}</td><td>${fmtMoney(x.expenses)}</td><td class="${x.hasBudget?moneyToneClass(x.remaining):'finance-neutral'}">${x.hasBudget?fmtMoney(x.remaining):'—'}</td><td>${x.usage===null?'—':x.usage.toFixed(1)+' %'}</td><td><span class="budget-status ${x.status}">${x.status==='positive'?'V pluse':x.status==='negative'?'V strate':'Nezadaný rozpočet'}</span></td></tr>`).join('');
- root.innerHTML=`<table class="finance-table budget-table"><thead><tr><th>Sezóna</th><th>Pôvodný rozpočet (€)</th><th>Nákupy</th><th>Platy</th><th>Predaje</th><th>Výdavky spolu</th><th>Zostatok</th><th>Čerpanie</th><th>Výsledok</th></tr></thead><tbody>${body}<tr><th>Spolu (${budgetedCount}/${rows.length} rozpočtov vo filtri)</th><th>${fmtMoney(totalBudgeted)}</th><th>${fmtMoney(totalSpend)}</th><th>${fmtMoney(totalWages)}</th><th>${fmtMoney(totalSales)}</th><th>${fmtMoney(totalExpenses)}</th><th class="${budgetedCount?moneyToneClass(totalResult):'finance-neutral'}">${budgetedCount?fmtMoney(totalResult):'—'}</th><th>—</th><th>${budgetedCount?`<span class="budget-status ${totalResult>=0?'positive':'negative'}">${totalResult>=0?'V pluse':'V strate'}</span>`:'—'}</th></tr></tbody></table>`;
+ const body=rows.map(x=>{const b=seasonBudgetDetails(x.season);return `<tr><td>${x.label}</td><td><button class="budget-edit-trigger" onclick="editSeasonBudget(${x.season})" aria-label="Upraviť rozpočet ${x.label}"><span class="budget-edit-icon">✎</span>${x.hasBudget?fmtMoney(x.budget):'Zostaviť rozpočet'}</button></td><td>${b.hasBudget?fmtMoney(b.sponsors):'—'}</td><td>${b.hasBudget?fmtMoney(b.leagueTV):'—'}</td><td>${b.hasBudget?fmtMoney(b.leagueTickets):'—'}</td><td>${b.hasBudget?fmtMoney(b.europeTV):'—'}</td><td>${b.hasBudget?fmtMoney(b.europeTickets):'—'}</td><td>${b.hasBudget?esc(b.europeLabel):'—'}</td><td>${fmtMoney(x.spend)}</td><td>${fmtMoney(x.wages)}</td><td class="finance-positive">${fmtMoney(x.sales)}</td><td>${fmtMoney(x.expenses)}</td><td class="${x.hasBudget?moneyToneClass(x.remaining):'finance-neutral'}">${x.hasBudget?fmtMoney(x.remaining):'—'}</td><td>${x.usage===null?'—':x.usage.toFixed(1)+' %'}</td><td><span class="budget-status ${x.status}">${x.status==='positive'?'V pluse':x.status==='negative'?'V strate':'Nezadaný rozpočet'}</span></td></tr>`}).join('');
+ const totals=rows.filter(x=>x.hasBudget).map(x=>seasonBudgetDetails(x.season));
+ const sumSponsors=totals.reduce((n,x)=>n+x.sponsors,0),sumLeagueTV=totals.reduce((n,x)=>n+x.leagueTV,0),sumLeagueTickets=totals.reduce((n,x)=>n+x.leagueTickets,0),sumEuropeTV=totals.reduce((n,x)=>n+x.europeTV,0),sumEuropeTickets=totals.reduce((n,x)=>n+x.europeTickets,0);
+ root.innerHTML=`<table class="finance-table budget-table"><thead><tr>${['Sezóna','Pôvodný rozpočet (upraviť)','Sponzori','Liga TV práva','Liga lístky','Európa TV práva','Európa lístky','Európa / výsledok','Nákupy','Platy','Predaje','Výdavky spolu','Zostatok','Čerpanie','Výsledok'].map(financeSortableHeader).join('')}</tr></thead><tbody>${body}<tr class="finance-total-row"><th>Spolu (${budgetedCount}/${rows.length} rozpočtov vo filtri)</th><th>${fmtMoney(totalBudgeted)}</th><th>${fmtMoney(sumSponsors)}</th><th>${fmtMoney(sumLeagueTV)}</th><th>${fmtMoney(sumLeagueTickets)}</th><th>${fmtMoney(sumEuropeTV)}</th><th>${fmtMoney(sumEuropeTickets)}</th><th>—</th><th>${fmtMoney(totalSpend)}</th><th>${fmtMoney(totalWages)}</th><th>${fmtMoney(totalSales)}</th><th>${fmtMoney(totalExpenses)}</th><th class="${budgetedCount?moneyToneClass(totalResult):'finance-neutral'}">${budgetedCount?fmtMoney(totalResult):'—'}</th><th>—</th><th>${budgetedCount?`<span class="budget-status ${totalResult>=0?'positive':'negative'}">${totalResult>=0?'V pluse':'V strate'}</span>`:'—'}</th></tr></tbody></table>`;
 }
 
 function transferDateLabel(value){
@@ -856,9 +918,7 @@ function financeSeasonFinancials(season,scope){
  const spend=scope.incoming.reduce((n,e)=>n+(e.season===season?e.fee:0),0);
  const wages=scope.players.reduce((n,p)=>n+moneyNumber(p['salary'+season]),0);
  const sales=scope.outgoing.reduce((n,e)=>n+(e.season===season?e.fee:0),0);
- const rawBudget=state.seasonBudgets?.[season-1];
- const hasBudget=rawBudget!==null&&rawBudget!==undefined&&rawBudget!==''&&Number.isFinite(Number(rawBudget));
- const budget=hasBudget?Math.max(0,Number(rawBudget)||0):null;
+ const budgetParts=seasonBudgetDetails(season),hasBudget=budgetParts.hasBudget,budget=hasBudget?budgetParts.total:null;
  const expenses=spend+wages,remaining=hasBudget?budget-expenses+sales:null;
  const usage=hasBudget&&budget>0?expenses/budget*100:null;
  const pairs=[];
@@ -872,10 +932,106 @@ function financeSeasonFinancials(season,scope){
  return {season,label:seasonLabel(season),budget,hasBudget,spend,wages,sales,expenses,remaining,usage,teamRating,ratedMatches,status:!hasBudget?'neutral':remaining>=0?'positive':'negative'};
 }
 
+function financeSortableHeader(label){
+ const safe=esc(label);
+ return `<th data-finance-sortable="true" aria-sort="none" tabindex="0" title="Kliknutím zoradíš podľa: ${safe}" onclick="sortFinanceTable(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();sortFinanceTable(this)}">${safe}<span class="finance-sort-indicator" aria-hidden="true">↕</span></th>`;
+}
+function financeSortValue(cell){
+ const input=cell.querySelector('input,select');
+ const raw=String(input?input.value:(cell.querySelector('[data-fulltext]')?.getAttribute('data-fulltext')??cell.textContent??'')).trim();
+ if(!raw||raw==='—'||raw==='-')return {empty:true,kind:'empty',value:''};
+ const compact=raw.replace(/[\s\u00a0\u202f]/g,'').replace(/[€%]/g,'');
+ const season=compact.match(/^(\d{4})\/(\d{2}|\d{4})$/);
+ if(season)return {empty:false,kind:'number',value:Number(season[1])+Number(season[2])/10000};
+ const slashPair=compact.match(/^([-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+))\/([-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+))$/);
+ if(slashPair)return {empty:false,kind:'tuple',value:[Number(slashPair[1].replace(',','.')),Number(slashPair[2].replace(',','.'))]};
+ const monthYear=raw.toLocaleLowerCase('sk').match(/^(január|február|marec|apríl|máj|jún|júl|august|september|október|november|december)\s+(\d{4})$/);
+ if(monthYear){const months=['január','február','marec','apríl','máj','jún','júl','august','september','október','november','december'];return {empty:false,kind:'number',value:Number(monthYear[2])*12+months.indexOf(monthYear[1])};}
+ const numeric=compact.match(/^[-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)/);
+ if(numeric){
+  const value=Number(numeric[0].replace(',','.'));
+  if(Number.isFinite(value))return {empty:false,kind:'number',value};
+ }
+ return {empty:false,kind:'text',value:raw.toLocaleLowerCase('sk')};
+}
+function sortFinanceTable(header){
+ const table=header?.closest('table.finance-table');
+ const body=table?.tBodies?.[0];
+ if(!body)return;
+ const headers=Array.from(header.parentElement.children);
+ const column=headers.indexOf(header);
+ if(column<0)return;
+ const direction=header.dataset.sortDirection==='asc'?'desc':'asc';
+ headers.forEach(th=>{
+  if(th.dataset.financeSortable==='true'){
+   th.dataset.sortDirection=th===header?direction:'';
+   th.setAttribute('aria-sort',th===header?(direction==='asc'?'ascending':'descending'):'none');
+   const indicator=th.querySelector('.finance-sort-indicator');
+   if(indicator)indicator.textContent=th===header?(direction==='asc'?'↑':'↓'):'↕';
+  }
+ });
+ const fixedRows=Array.from(body.rows).filter(row=>row.classList.contains('finance-total-row'));
+ const sortableRows=Array.from(body.rows).filter(row=>!row.classList.contains('finance-total-row'));
+ const decorated=sortableRows.map((row,index)=>({row,index,value:financeSortValue(row.cells[column]||document.createElement('td'))}));
+ decorated.sort((a,b)=>{
+  if(a.value.empty&&b.value.empty)return a.index-b.index;
+  if(a.value.empty)return 1;
+  if(b.value.empty)return -1;
+  let result;
+  if(a.value.kind==='number'&&b.value.kind==='number')result=a.value.value-b.value.value;
+  else if(a.value.kind==='tuple'&&b.value.kind==='tuple')result=(a.value.value[0]-b.value.value[0])||(a.value.value[1]-b.value.value[1]);
+  else result=String(a.value.value).localeCompare(String(b.value.value),'sk',{numeric:true,sensitivity:'base'});
+  return (direction==='asc'?result:-result)||a.index-b.index;
+ });
+ decorated.forEach(item=>body.appendChild(item.row));
+ fixedRows.forEach(row=>body.appendChild(row));
+}
+function inferFinanceDefaultSort(headers,data){
+ if(!Array.isArray(data)||data.length<2)return -1;
+ const candidates=[];
+ for(let col=0;col<headers.length;col++){
+  const vals=data.map(row=>financeSortValue({textContent:String(row[col]??''),querySelector:()=>null}));
+  const valid=vals.filter(v=>!v.empty);
+  if(valid.length<2)continue;
+  let asc=0,desc=0,comp=0;
+  for(let i=1;i<vals.length;i++){
+   const a=vals[i-1],b=vals[i];if(a.empty||b.empty)continue;comp++;
+   let cmp=0;
+   if(a.kind==='number'&&b.kind==='number')cmp=a.value-b.value;
+   else if(a.kind==='tuple'&&b.kind==='tuple')cmp=(a.value[0]-b.value[0])||(a.value[1]-b.value[1]);
+   else cmp=String(a.value).localeCompare(String(b.value),'sk',{numeric:true,sensitivity:'base'});
+   if(cmp<=0)asc++;if(cmp>=0)desc++;
+  }
+  if(comp<1)continue;
+  const monotonic=Math.max(asc,desc)/comp;
+  if(monotonic>=.94){
+   const h=String(headers[col]).toLocaleLowerCase('sk');
+   const identity=/^(hráč|meno|post|pozícia|sezóna|ukazovateľ|súťaž)$/i.test(h);
+   candidates.push({col,monotonic,coverage:comp,identity});
+  }
+ }
+ candidates.sort((a,b)=>(a.identity-b.identity)||(b.monotonic-a.monotonic)||(b.coverage-a.coverage));
+ return candidates.length?candidates[0].col:-1;
+}
+function resetFinanceTableToDefault(table){
+ const body=table?.tBodies?.[0];if(!body)return;
+ const headers=Array.from(table.tHead?.rows?.[0]?.cells||[]);
+ headers.forEach(th=>{
+  th.dataset.sortDirection='';th.setAttribute('aria-sort','none');
+  const indicator=th.querySelector('.finance-sort-indicator');if(indicator)indicator.textContent='↕';
+ });
+ const rows=Array.from(body.rows).filter(row=>!row.classList.contains('finance-total-row'));
+ rows.sort((a,b)=>(Number(a.dataset.financeDefaultOrder)||0)-(Number(b.dataset.financeDefaultOrder)||0));
+ rows.forEach(row=>body.appendChild(row));
+ const total=Array.from(body.rows).filter(row=>row.classList.contains('finance-total-row'));
+ total.forEach(row=>body.appendChild(row));
+}
 function financeTableCard(title, headers, data, note='', guide=''){
  const moneyHints=/€|%|M$|k$/i;
- const cells=data.length?data.map(r=>`<tr>${r.map(v=>{const full=String(v??''),money=moneyHints.test(full);return `<td><div class="finance-cell-scroll ${money?'money-cell':'long-text'}" data-fulltext="${esc(full)}" title="${esc(full)}">${esc(full)}</div></td>`}).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}">Bez údajov pre túto metriku</td></tr>`;
- return `<div class="finance-card"><h3>${esc(title)}</h3><div class="finance-table-wrap"><table class="finance-table"><thead><tr>${headers.map(h=>`<th title="${esc(h)}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table></div>${note?`<p class="finance-note">${esc(note)}</p>`:''}${guide?`<div class="finance-guide"><strong>Metodika výpočtu</strong><p>${esc(guide)}</p></div>`:''}</div>`;
+ const defaultSortIndex=inferFinanceDefaultSort(headers,data);
+ const cells=data.length?data.map((r,rowIndex)=>`<tr data-finance-default-order="${rowIndex}">${r.map(v=>{const full=String(v??''),money=moneyHints.test(full);return `<td><div class="finance-cell-scroll ${money?'money-cell':'long-text'}" data-fulltext="${esc(full)}" title="${esc(full)}">${esc(full)}</div></td>`}).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}">Bez údajov pre túto metriku</td></tr>`;
+ const headerHtml=headers.map((h,i)=>`<th data-finance-sortable="true" aria-sort="none" tabindex="0" title="Kliknutím zoradíš podľa: ${esc(h)}" onclick="sortFinanceTable(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();sortFinanceTable(this)}" class="${i===defaultSortIndex?'finance-default-sort':''}">${esc(h)}<span class="finance-sort-indicator" aria-hidden="true">↕</span></th>`).join('');
+ return `<div class="finance-card"><h3 class="finance-title-reset" title="Kliknutím obnovíš pôvodné poradie tabuľky" onclick="resetFinanceTableToDefault(this.nextElementSibling.querySelector('table'))">${esc(title)}</h3><div class="finance-table-wrap"><table class="finance-table"><thead><tr>${headerHtml}</tr></thead><tbody>${cells}</tbody></table></div>${note?`<p class="finance-note">${esc(note)}</p>`:''}${guide?`<div class="finance-guide"><strong>Metodika výpočtu</strong><p>${esc(guide)}</p></div>`:''}</div>`;
 }
 function financeMetric(label,value,sub='',tone=''){
  return `<div class="finance-kpi ${tone}"><strong>${esc(value)}</strong><span>${esc(label)}${sub?' · '+esc(sub):''}</span></div>`;
@@ -893,7 +1049,7 @@ function renderFinanceHub(){
   const seasonGoals=sumArr(players.map(p=>seasonValue(p,'G',n,'GC')));
   const seasonAssists=sumArr(players.map(p=>seasonValue(p,'A',n,'AC')));
   const seasonApps=sumArr(players.map(p=>seasonValue(p,'Z',n,'ZC')));
-  return {n,label:seasonLabel(n),ins,outs,spend:financials.spend,sales:financials.sales,wages:financials.wages,net:financials.sales-financials.spend-financials.wages,totalCost:financials.spend+financials.wages,volume:financials.spend+financials.sales,budget:financials.budget,hasBudget:financials.hasBudget,budgetRemaining:financials.remaining,budgetUsage:financials.usage,budgetStatus:financials.status,teamRating:financials.teamRating,ratedMatches:financials.ratedMatches,seasonGoals,seasonAssists,seasonApps};
+  const bp=seasonBudgetDetails(n);return {n,label:seasonLabel(n),ins,outs,spend:financials.spend,sales:financials.sales,wages:financials.wages,net:financials.sales-financials.spend-financials.wages,totalCost:financials.spend+financials.wages,volume:financials.spend+financials.sales,budget:financials.budget,hasBudget:financials.hasBudget,budgetSponsors:bp.sponsors,budgetLeagueTV:bp.leagueTV,budgetLeagueTickets:bp.leagueTickets,budgetEuropeTV:bp.europeTV,budgetEuropeTickets:bp.europeTickets,budgetLeague:bp.league,budgetEuropeTotal:bp.europeTotal,budgetEuropeLabel:bp.europeLabel,budgetRemaining:financials.remaining,budgetUsage:financials.usage,budgetStatus:financials.status,teamRating:financials.teamRating,ratedMatches:financials.ratedMatches,seasonGoals,seasonAssists,seasonApps};
  });
  const filteredSeasons=seasons;
  const analysisSeasonCount=Math.max(1,filteredSeasons.length);
@@ -1052,6 +1208,9 @@ function renderFinanceHub(){
   financeMetric('Najdrahší príchod',highestIn?fmtMoney(highestIn.fee):'—',highestIn?`${highestIn.player.name} · ${seasonLabel(highestIn.season)}`:'bez údajov'),
   financeMetric('Najdrahší odchod',highestOut?fmtMoney(highestOut.fee):'—',highestOut?`${highestOut.player.name} · ${seasonLabel(highestOut.season)}`:'bez údajov'),
   financeMetric('Hráč s najvyššími platmi spolu',highestCareerWage&&highestCareerWage.total>0?fmtMoney(highestCareerWage.total):'—',highestCareerWage?highestCareerWage.p.name:'bez údajov'),
+  financeMetric('Príjmy od sponzorov',budgetedSeasons.length?fmtMoney(sumArr(budgetedSeasons.map(x=>x.budgetSponsors))):'—','súčet sezón vo filtri'),
+  financeMetric('Príjmy z ligy',budgetedSeasons.length?fmtMoney(sumArr(budgetedSeasons.map(x=>x.budgetLeagueTV+x.budgetLeagueTickets))):'—',`TV ${fmtMoney(sumArr(budgetedSeasons.map(x=>x.budgetLeagueTV)))} · lístky ${fmtMoney(sumArr(budgetedSeasons.map(x=>x.budgetLeagueTickets)))}`),
+  financeMetric('Príjmy z Európy',budgetedSeasons.length?fmtMoney(sumArr(budgetedSeasons.map(x=>x.budgetEuropeTV+x.budgetEuropeTickets))):'—',`TV ${fmtMoney(sumArr(budgetedSeasons.map(x=>x.budgetEuropeTV)))} · lístky ${fmtMoney(sumArr(budgetedSeasons.map(x=>x.budgetEuropeTickets)))}`),
   financeMetric('Zadané rozpočty spolu',budgetedSeasons.length?fmtMoney(budgetTotal):'—',`${budgetedSeasons.length}/${analysisSeasonCount} sezón`),
   financeMetric('Zostatok oproti rozpočtom',budgetedSeasons.length?fmtMoney(budgetResult):'—',budgetResult>=0?'v pluse':'v strate',budgetedSeasons.length?(budgetResult>=0?'positive':'negative'):''),
   financeMetric('Sezóny nad rozpočtom',String(overBudgetCount),`${budgetedSeasons.length} sezón s rozpočtom`)
@@ -1059,7 +1218,7 @@ function renderFinanceHub(){
 
  renderSeasonBudgets(scope);
  const st=document.getElementById('financeSeasonTable');
- if(st)st.innerHTML=`<table class="finance-table"><thead><tr><th>Sezóna</th><th>Rozpočet</th><th>Nákupy</th><th>Platy</th><th>Predaje</th><th>Saldo bez rozpočtu</th><th>Zostatok rozpočtu</th><th>Čerpanie</th><th>Priem. hodnotenie tímu</th><th>Hodnotené záp.</th><th>Góly + Asist.</th><th>Príchody / Odchody</th></tr></thead><tbody>${filteredSeasons.map(x=>`<tr><td>${x.label}</td><td>${x.hasBudget?fmtMoney(x.budget):'—'}</td><td>${fmtMoney(x.spend)}</td><td>${fmtMoney(x.wages)}</td><td class="finance-positive">${fmtMoney(x.sales)}</td><td class="${moneyToneClass(x.net)}">${fmtMoney(x.net)}</td><td class="${x.hasBudget?moneyToneClass(x.budgetRemaining):'finance-neutral'}">${x.hasBudget?fmtMoney(x.budgetRemaining):'—'}</td><td>${x.budgetUsage===null?'—':x.budgetUsage.toFixed(1)+' %'}</td><td class="${ratingClass(x.teamRating)}">${fmtRating(x.teamRating)}</td><td>${x.ratedMatches}</td><td>${x.seasonGoals + x.seasonAssists} (${x.seasonGoals}+${x.seasonAssists})</td><td>${x.ins.length} / ${x.outs.length}</td></tr>`).join('')}</tbody></table><div class="finance-guide"><strong>Ako čítať finančný a výkonnostný vývoj</strong><p>Kombinuje rozpočet, prestupy a platy s priemerným váženým hodnotením tímu v danej sezóne a celkovou ofenzívnou produkciou (G+A).</p></div>`;
+ if(st)st.innerHTML=`<table class="finance-table"><thead><tr>${['Sezóna','Sponzori','Liga TV','Liga lístky','Európa TV','Európa lístky','Európa / výsledok','Pôvodný rozpočet','Nákupy','Platy','Predaje','Saldo bez rozpočtu','Zostatok rozpočtu','Čerpanie','Priem. hodnotenie tímu','Hodnotené záp.','Góly + Asist.','Príchody / Odchody'].map(financeSortableHeader).join('')}</tr></thead><tbody>${filteredSeasons.map(x=>`<tr><td>${x.label}</td><td>${x.hasBudget?fmtMoney(x.budgetSponsors):'—'}</td><td>${x.hasBudget?fmtMoney(x.budgetLeagueTV):'—'}</td><td>${x.hasBudget?fmtMoney(x.budgetLeagueTickets):'—'}</td><td>${x.hasBudget?fmtMoney(x.budgetEuropeTV):'—'}</td><td>${x.hasBudget?fmtMoney(x.budgetEuropeTickets):'—'}</td><td>${x.hasBudget?esc(x.budgetEuropeLabel):'—'}</td><td>${x.hasBudget?fmtMoney(x.budget):'—'}</td><td>${fmtMoney(x.spend)}</td><td>${fmtMoney(x.wages)}</td><td class="finance-positive">${fmtMoney(x.sales)}</td><td class="${moneyToneClass(x.net)}">${fmtMoney(x.net)}</td><td class="${x.hasBudget?moneyToneClass(x.budgetRemaining):'finance-neutral'}">${x.hasBudget?fmtMoney(x.budgetRemaining):'—'}</td><td>${x.budgetUsage===null?'—':x.budgetUsage.toFixed(1)+' %'}</td><td class="${ratingClass(x.teamRating)}">${fmtRating(x.teamRating)}</td><td>${x.ratedMatches}</td><td>${x.seasonGoals + x.seasonAssists} (${x.seasonGoals}+${x.seasonAssists})</td><td>${x.ins.length} / ${x.outs.length}</td></tr>`).join('')}</tbody></table><div class="finance-guide"><strong>Ako čítať finančný a výkonnostný vývoj</strong><p>Kombinuje jednotlivé zdroje rozpočtu (sponzori, liga a Európa), transfery a platy s váženým hodnotením tímu a ofenzívnou produkciou. Liga sa delí 75/25 na TV a lístky; európske príjmy závisia od súťaže a výsledku.</p></div>`;
 
  const eventList=events;
  const grouped=new Map();
@@ -1667,7 +1826,7 @@ function applyData(d){
  state.startYear=Number.isFinite(Number(d.startYear))&&Number(d.startYear)>=1990&&Number(d.startYear)<=2099?Math.floor(Number(d.startYear)):2025;
  rebuildColumns();
  state.players=d.players.map(p=>({...blankPlayer(),...p,playerId:p.playerId||newPlayerId()}));
- state.seasonBudgets=Array.from({length:MAX_SUPPORTED_SEASONS},(_,i)=>Array.isArray(d.seasonBudgets)&&d.seasonBudgets[i]!==undefined&&d.seasonBudgets[i]!==null&&d.seasonBudgets[i]!==''?Math.max(0,Number(d.seasonBudgets[i])||0):null);
+ state.seasonBudgets=normalizeBudgetArray(d.seasonBudgets);
  if(Array.isArray(d.visible)){
   // Preserve user visible columns and automatically inject newly added rating columns next to their A columns if migrating from v4!
   let vis=d.visible.filter(k=>columns.some(c=>c.key===k)||['GC','ZC','AC','HC'].includes(k));
