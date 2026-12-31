@@ -127,13 +127,14 @@ td.namecell{min-width:125px!important;width:133px!important;max-width:161px!impo
 #playersTable td.namecell{min-width:125px!important;width:133px!important;max-width:161px!important;padding:3px 4px!important}
 #playersTable .name-edit{display:block;max-width:none;min-width:0;overflow-x:auto;overflow-y:hidden;text-overflow:clip;white-space:nowrap;scrollbar-width:thin}
 #playersTable .name-with-profile{width:100%}
-.finance-table{table-layout:auto;min-width:100%;width:max-content}
-.finance-table th,.finance-table td{min-width:80px;max-width:210px;vertical-align:middle}
-.finance-table th:first-child,.finance-table td:first-child{min-width:140px;max-width:230px}
-.finance-table th:nth-child(n+2),.finance-table td:nth-child(n+2){min-width:96px}
-.finance-table td .finance-cell-scroll{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;scrollbar-color:var(--theme-accent,#1688ff) transparent;padding:2px 1px}
-.finance-table td .finance-cell-scroll.long-text{min-width:90px}
-.finance-table td .finance-cell-scroll.money-cell{min-width:96px}
+.finance-table{table-layout:fixed;min-width:100%;width:max-content}
+.finance-table th,.finance-table td{min-width:54px;max-width:620px;vertical-align:middle;overflow:hidden}
+.finance-table th:first-child,.finance-table td:first-child{min-width:54px;max-width:620px}
+.finance-table th:nth-child(n+2),.finance-table td:nth-child(n+2){min-width:54px}
+.finance-table td .finance-cell-scroll{display:block;width:100%;min-width:0!important;max-width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;scrollbar-color:var(--theme-accent,#1688ff) transparent;padding:2px 1px;text-align:right;direction:ltr}
+.finance-table td .finance-cell-scroll.long-text{text-align:left}
+.finance-table td .finance-cell-scroll.money-cell{text-align:right}
+.finance-table th[data-resize-col]{overflow:visible}
 .finance-table thead th[data-finance-sortable="true"]{cursor:pointer;user-select:none;white-space:nowrap}.finance-table thead th[data-finance-sortable="true"]:hover{filter:brightness(1.2)}.finance-sort-indicator{display:inline-block;margin-left:5px;opacity:.65;font-size:10px}.finance-table thead th[aria-sort="ascending"] .finance-sort-indicator,.finance-table thead th[aria-sort="descending"] .finance-sort-indicator{opacity:1;color:var(--theme-accent,#1688ff);font-weight:900}.finance-table thead th.finance-default-sort{background:color-mix(in srgb,var(--theme-accent,#1688ff) 20%,transparent);box-shadow:inset 0 -3px 0 var(--theme-accent,#1688ff);font-weight:900}.finance-table thead th.finance-default-sort::after{content:" · A";font-size:11px;font-weight:900;color:var(--theme-accent,#1688ff)}.finance-table .finance-title-reset{cursor:pointer;transition:color .15s}.finance-table .finance-title-reset:hover{color:var(--theme-accent,#1688ff);text-decoration:underline;text-decoration-style:dotted}.finance-total-row th{font-weight:900;border-top:2px solid var(--theme-accent,#1688ff)}
 .finance-transfer{grid-template-columns:minmax(0,1fr) minmax(105px,auto)}
 .finance-transfer strong{white-space:nowrap;text-align:right}
@@ -182,6 +183,38 @@ td.namecell{min-width:125px!important;width:133px!important;max-width:161px!impo
 .budget-modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}.budget-modal-actions button{border:1px solid var(--theme-line,#17476b);border-radius:8px;padding:9px 13px;background:var(--theme-panel2,#081a2b);color:var(--theme-text,#e5f1ff);font-weight:800;cursor:pointer}.budget-modal-actions button.primary{background:var(--theme-accent,#1688ff);color:#fff;border-color:transparent}
 .budget-help{font-size:11px;line-height:1.45;color:var(--theme-muted,#9fb2cc);margin-top:10px}
 @media(max-width:520px){.budget-modal-grid{grid-template-columns:1fr}.budget-modal-grid label{margin-top:4px}}
+
+/* Finance tables: persistent collapse and draggable column widths */
+.finance-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:9px}
+.finance-card-heading h3{margin:0;min-width:0;flex:1}
+.finance-collapse-btn{white-space:nowrap;flex:none;padding:5px 8px;font-size:11px}
+.finance-card.is-collapsed .finance-card-content{display:none}
+/* The first two ranking columns have deliberate, stable widths. The second
+   column's sticky offset follows the real first-column width (also on resize). */
+.finance-table{--finance-first-col-width:150px;table-layout:fixed;width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}
+.finance-table th:first-child,.finance-table td:first-child{width:150px;min-width:150px;max-width:620px;text-align:left}
+.finance-table th:nth-child(2),.finance-table td:nth-child(2){width:82px;min-width:82px;max-width:620px;text-align:left}
+.finance-table td:first-child .finance-cell-scroll,.finance-table td:nth-child(2) .finance-cell-scroll{ text-align:left; }
+.finance-table th:first-child,.finance-table th:nth-child(2){white-space:normal;line-height:1.2;padding-right:13px}
+.finance-table th:first-child,.finance-table td:first-child{position:sticky;left:0;z-index:7;background:var(--theme-sticky,#0b2740)}
+.finance-table th:nth-child(2),.finance-table td:nth-child(2){position:sticky;left:var(--finance-first-col-width);z-index:7;background:var(--theme-sticky,#0b2740)}
+.finance-table thead th{position:sticky;top:0;z-index:5}
+.finance-table thead th:first-child,.finance-table thead th:nth-child(2){z-index:10;background:var(--theme-head,#102942)}
+.finance-table tbody tr:nth-child(even) td:first-child,.finance-table tbody tr:nth-child(even) td:nth-child(2){background:var(--theme-table-alt,#0a2034)}
+.finance-table tbody tr:nth-child(odd) td:first-child,.finance-table tbody tr:nth-child(odd) td:nth-child(2){background:var(--theme-sticky,#0b2740)}
+.finance-table th{position:sticky}
+.finance-col-resizer{position:absolute;right:0;top:0;width:12px;height:100%;cursor:col-resize;z-index:12;touch-action:none}
+.finance-col-resizer:after{content:'';position:absolute;right:3px;top:20%;height:60%;width:2px;background:var(--theme-accent,#1688ff);opacity:.28}
+.finance-col-resizer:hover:after{opacity:1;width:3px}
+.finance-player-link{cursor:pointer!important;color:var(--theme-accent,#55aaff)!important;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
+.finance-player-link:hover{filter:brightness(1.25)}
+body.finance-resizing,body.finance-resizing *{cursor:col-resize!important;user-select:none!important}
+
+/* Final finance-column layout overrides (desktop and mobile). */
+@media(max-width:700px){
+ .finance-table th:first-child,.finance-table td:first-child{width:150px;min-width:150px;text-align:left}
+ .finance-table th:nth-child(2),.finance-table td:nth-child(2){width:82px;min-width:82px;text-align:left}
+}
 </style>
 </head>
 <body>
@@ -1030,13 +1063,82 @@ function financeTableCard(title, headers, data, note='', guide=''){
  const moneyHints=/€|%|M$|k$/i;
  const defaultSortIndex=inferFinanceDefaultSort(headers,data);
  const cells=data.length?data.map((r,rowIndex)=>`<tr data-finance-default-order="${rowIndex}">${r.map(v=>{const full=String(v??''),money=moneyHints.test(full);return `<td><div class="finance-cell-scroll ${money?'money-cell':'long-text'}" data-fulltext="${esc(full)}" title="${esc(full)}">${esc(full)}</div></td>`}).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}">Bez údajov pre túto metriku</td></tr>`;
- const headerHtml=headers.map((h,i)=>`<th data-finance-sortable="true" aria-sort="none" tabindex="0" title="Kliknutím zoradíš podľa: ${esc(h)}" onclick="sortFinanceTable(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();sortFinanceTable(this)}" class="${i===defaultSortIndex?'finance-default-sort':''}">${esc(h)}<span class="finance-sort-indicator" aria-hidden="true">↕</span></th>`).join('');
- return `<div class="finance-card"><h3 class="finance-title-reset" title="Kliknutím obnovíš pôvodné poradie tabuľky" onclick="resetFinanceTableToDefault(this.nextElementSibling.querySelector('table'))">${esc(title)}</h3><div class="finance-table-wrap"><table class="finance-table"><thead><tr>${headerHtml}</tr></thead><tbody>${cells}</tbody></table></div>${note?`<p class="finance-note">${esc(note)}</p>`:''}${guide?`<div class="finance-guide"><strong>Metodika výpočtu</strong><p>${esc(guide)}</p></div>`:''}</div>`;
+ const headerHtml=headers.map((h,i)=>`<th data-finance-sortable="true" data-resize-col="${i}" aria-sort="none" tabindex="0" title="Kliknutím zoradíš; potiahnutím pravého okraja zmeníš šírku: ${esc(h)}" onclick="sortFinanceTable(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();sortFinanceTable(this)}" class="${i===defaultSortIndex?'finance-default-sort':''}">${esc(h)}<span class="finance-sort-indicator" aria-hidden="true">↕</span><span class="finance-col-resizer" aria-hidden="true"></span></th>`).join('');
+ return `<div class="finance-card" data-finance-card="${esc(title)}"><div class="finance-card-heading"><h3 class="finance-title-reset" title="Kliknutím obnovíš pôvodné poradie tabuľky" onclick="resetFinanceTableToDefault(this.closest('.finance-card').querySelector('table'))">${esc(title)}</h3><button type="button" class="finance-collapse-btn" aria-expanded="true" title="Zbaliť alebo rozbaliť tabuľku" onclick="toggleFinanceCard(this)">Zbaliť ▴</button></div><div class="finance-card-content"><div class="finance-table-wrap"><table class="finance-table"><thead><tr>${headerHtml}</tr></thead><tbody>${cells}</tbody></table></div>${note?`<p class="finance-note">${esc(note)}</p>`:''}${guide?`<div class="finance-guide"><strong>Metodika výpočtu</strong><p>${esc(guide)}</p></div>`:''}</div></div>`;
 }
 function financeMetric(label,value,sub='',tone=''){
  return `<div class="finance-kpi ${tone}"><strong>${esc(value)}</strong><span>${esc(label)}${sub?' · '+esc(sub):''}</span></div>`;
 }
 
+
+const FINANCE_UI_PREF_KEY='fcarci_finance_ui_preferences_v1';
+function readFinanceUIPrefs(){
+ try{return JSON.parse(localStorage.getItem(FINANCE_UI_PREF_KEY)||'{}')||{};}catch(e){return {};}
+}
+function saveFinanceUIPrefs(prefs){
+ try{localStorage.setItem(FINANCE_UI_PREF_KEY,JSON.stringify(prefs));}catch(e){}
+}
+function toggleFinanceCard(button){
+ const card=button.closest('.finance-card');if(!card)return;
+ const collapsed=!card.classList.contains('is-collapsed');
+ card.classList.toggle('is-collapsed',collapsed);
+ button.textContent=collapsed?'Rozbaliť ▾':'Zbaliť ▴';
+ button.setAttribute('aria-expanded',String(!collapsed));
+ const prefs=readFinanceUIPrefs();prefs.collapsed=prefs.collapsed||{};
+ prefs.collapsed[card.dataset.financeCard]=collapsed;saveFinanceUIPrefs(prefs);
+}
+function restoreFinanceUIPrefs(root){
+ if(!root)return;const prefs=readFinanceUIPrefs();
+ root.querySelectorAll('.finance-card').forEach(card=>{
+  const collapsed=!!(prefs.collapsed&&prefs.collapsed[card.dataset.financeCard]);
+  card.classList.toggle('is-collapsed',collapsed);
+  const b=card.querySelector('.finance-collapse-btn');
+  if(b){b.textContent=collapsed?'Rozbaliť ▾':'Zbaliť ▴';b.setAttribute('aria-expanded',String(!collapsed));}
+  const widths=prefs.widths&&prefs.widths[card.dataset.financeCard];
+  if(widths){const table=card.querySelector('table');if(table)Object.entries(widths).forEach(([i,w])=>setFinanceColumnWidth(table,Number(i),Number(w)));}
+ });
+}
+function setFinanceColumnWidth(table,index,width){
+ if(!table||!Number.isFinite(width))return;
+ const min=24,max=620,w=Math.max(min,Math.min(max,width));
+ const rows=[...table.querySelectorAll('tr')];
+ rows.forEach(row=>{const cell=row.children[index];if(cell){cell.style.width=w+'px';cell.style.minWidth=w+'px';cell.style.maxWidth=w+'px';}});
+ if(index===0)table.style.setProperty('--finance-first-col-width',w+'px');
+}
+function setupFinanceColumnResizing(root){
+ if(!root||root.dataset.resizeReady)return;root.dataset.resizeReady='1';
+ let drag=null;
+ root.addEventListener('pointerdown',e=>{
+  const grip=e.target.closest('.finance-col-resizer');if(!grip)return;
+  const th=grip.closest('th'),table=th&&th.closest('table'),card=th&&th.closest('.finance-card');
+  if(!th||!table||!card)return;
+  e.preventDefault();e.stopPropagation();
+  drag={x:e.clientX,width:th.getBoundingClientRect().width,index:[...th.parentElement.children].indexOf(th),table,card};
+  document.body.classList.add('finance-resizing');grip.setPointerCapture?.(e.pointerId);
+ });
+ root.addEventListener('pointermove',e=>{
+  if(!drag)return;const width=Math.max(54,Math.min(620,drag.width+e.clientX-drag.x));
+  setFinanceColumnWidth(drag.table,drag.index,width);
+ });
+ const finish=()=>{
+  if(!drag)return;
+  const width=drag.table.querySelector('thead tr').children[drag.index]?.getBoundingClientRect().width;
+  const prefs=readFinanceUIPrefs();prefs.widths=prefs.widths||{};prefs.widths[drag.card.dataset.financeCard]=prefs.widths[drag.card.dataset.financeCard]||{};
+  prefs.widths[drag.card.dataset.financeCard][drag.index]=Math.round(width||drag.width);saveFinanceUIPrefs(prefs);
+  drag=null;document.body.classList.remove('finance-resizing');
+ };
+ root.addEventListener('pointerup',finish);root.addEventListener('pointercancel',finish);
+ root.addEventListener('click',e=>{
+  const cell=e.target.closest('.finance-table td');if(!cell)return;
+  const explicit=cell.querySelector('[data-player-id]');
+  const explicitId=explicit?.dataset.playerId;
+  const name=(cell.innerText||cell.textContent||'').trim();
+  if(!name)return;
+  const player=explicitId?state.players.find(p=>p.playerId===explicitId):state.players.find(p=>(p.name||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase());
+  if(!player)return;
+  e.preventDefault();openPlayerProfile(player.playerId);
+ });
+}
 function renderFinanceHub(){
  const scope=financeFilterContext();
  const {sc,players,events,incoming,outgoing,selected,transferType:tf}=scope;
@@ -1225,7 +1327,7 @@ function renderFinanceHub(){
  for(const e of eventList){if(!grouped.has(e.season))grouped.set(e.season,[]);grouped.get(e.season).push(e)}
  const tr=document.getElementById('financeTransfers');
  if(tr){
-  tr.innerHTML=(grouped.size?[...grouped.entries()].map(([n,list])=>`<div class="finance-card" style="margin-bottom:9px"><h3>${seasonLabel(n)} <span class="muted">· ${list.length} ${list.length===1?'prestup':list.length<5?'prestupy':'prestupov'}</span></h3>${list.map(e=>{const rAvg=sum(e.player,'H');return `<div class="finance-transfer"><div><b>${e.type==='in'?'⬇ PRÍCHOD':'⬆ ODCHOD'} · ${esc(e.player.name)}</b><small>${esc(e.date)} · ${e.type==='in'?'Z:':'Do:'} ${esc(e.club)} · ${esc(financePosition(e.player))} · ${selected===null?'Kariérne hodnotenie':'Hodnotenie vo výbere'}: ${fmtRating(rAvg)}</small></div><strong>${fmtMoney(e.fee)}</strong></div>`}).join('')}</div>`).join(''):'<div class="finance-empty">Pre zvolený filter nie sú evidované žiadne prestupy.</div>')+`<div class="finance-guide"><strong>Ako čítať zoznam prestupov</strong><p>Prestupy sú rozdelené podľa zvoleného rozsahu a doplnené o vážené hodnotenie hráča v rovnakom rozsahu.</p></div>`;
+  tr.innerHTML=(grouped.size?[...grouped.entries()].map(([n,list])=>`<div class="finance-card" style="margin-bottom:9px"><h3>${seasonLabel(n)} <span class="muted">· ${list.length} ${list.length===1?'prestup':list.length<5?'prestupy':'prestupov'}</span></h3>${list.map(e=>{const rAvg=sum(e.player,'H');return `<div class="finance-transfer"><div><b>${e.type==='in'?'⬇ PRÍCHOD':'⬆ ODCHOD'} · <span class="finance-player-link" data-player-id="${esc(e.player.playerId)}" role="button" tabindex="0" onclick="event.stopPropagation();openPlayerProfile('${esc(e.player.playerId)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPlayerProfile('${esc(e.player.playerId)}')}">${esc(e.player.name)}</span></b><small>${esc(e.date)} · ${e.type==='in'?'Z:':'Do:'} ${esc(e.club)} · ${esc(financePosition(e.player))} · ${selected===null?'Kariérne hodnotenie':'Hodnotenie vo výbere'}: ${fmtRating(rAvg)}</small></div><strong>${fmtMoney(e.fee)}</strong></div>`}).join('')}</div>`).join(''):'<div class="finance-empty">Pre zvolený filter nie sú evidované žiadne prestupy.</div>')+`<div class="finance-guide"><strong>Ako čítať zoznam prestupov</strong><p>Prestupy sú rozdelené podľa zvoleného rozsahu a doplnené o vážené hodnotenie hráča v rovnakom rozsahu.</p></div>`;
  }
 
  const analysis=document.getElementById('financeAnalysis');
@@ -1660,6 +1762,13 @@ function renderFinanceHub(){
 
  html+=`</div>`;
  analysis.innerHTML=html;
+ analysis.querySelectorAll('.finance-table td').forEach(td=>{
+  const name=(td.innerText||td.textContent||'').trim();
+  if(name&&state.players.some(p=>(p.name||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase())){
+   td.classList.add('finance-player-link');td.title='Otvoriť profil hráča: '+name;
+  }
+ });
+ restoreFinanceUIPrefs(analysis);setupFinanceColumnResizing(analysis);
 }
 
 const THEMES=[
@@ -2022,9 +2131,16 @@ function renderPlayerProfile(){
  root.classList.remove('hidden');
  root.innerHTML=`<div class="profile-topbar"><button onclick="profileBack()" title="Späť">${editing?'← Späť na profil':'← Späť na hráčov'}</button><div class="profile-heading">${editing?'Úprava hráča':'Profil hráča'}</div>${editing?'<span class="profile-save-note" id="profileSaveNote">● Zmeny sa priebežne ukladajú</span><button class="primary" onclick="saveProfileEdits()">Uložiť zmeny</button>':'<button class="primary" onclick="startPlayerEdit()">✎ Upraviť hráča</button>'}</div><div class="profile-content"><section class="profile-hero"><div class="profile-hero-main"><div class="profile-avatar">${esc(String(d.pos||'').slice(0,3)||'⚽')}</div><div><div class="profile-name">${esc(d.name||'Nepomenovaný hráč')}</div><div class="profile-sub">${esc(d.pos||'Bez pozície')} · FCArci kariéra</div><div class="profile-pills"><span class="profile-pill">${seasons.count} ${seasons.count===1?'sezóna':seasons.count>=2&&seasons.count<=4?'sezóny':'sezón'} v klube</span><span class="profile-pill">Plat spolu: ${fmtMoney(salaryTotal)}</span><span class="profile-pill">Priemerné H: <b class="${ratingClass(rs.avgRating)}">${fmtRating(rs.avgRating)}</b></span>${d.arrival?`<span class="profile-pill">Príchod ${esc(d.arrival)}</span>`:''}</div></div></div></section>${editing?editHtml:`<div class="profile-metrics"><div class="profile-metric"><strong>${profileApps}</strong><span>Zápasy celkom</span></div><div class="profile-metric"><strong>${profileGoals}</strong><span>Góly celkom</span></div><div class="profile-metric"><strong>${profileAssists}</strong><span>Asistencie celkom</span></div><div class="profile-metric"><strong class="${ratingClass(rs.avgRating)}">${fmtRating(rs.avgRating)}</strong><span>Vážené hodnotenie</span></div><div class="profile-metric"><strong class="${ratingClass(rs.bayesianRating)}">${fmtRating(rs.bayesianRating)}</strong><span>Korigovaný index H</span></div><div class="profile-metric"><strong>${total7Plus}</strong><span>Dobré zápasy (7.00+)</span></div><div class="profile-metric"><strong>${seasons.count}</strong><span>Sezóny v klube</span></div></div><div class="profile-section-title"><h2>Prestupy, ekonomika a analýza výkonnosti</h2></div><div class="profile-grid">${transfer}${profileEconomics}${ratingProfileCard}${compComparisonCard}<div class="profile-info-card"><h3>Pôsobenie v klube</h3>${profileInfoRow('Počet sezón',String(seasons.count))}${profileInfoRow('Sezóny',seasons.labels.join(', '))}${profileInfoRow('Aktuálna pozícia',p.pos)}${profileInfoRow('G+A na 90 zápasov',profileApps?((profileGA/profileApps)*90).toFixed(2):'—')}</div>${salaryCard}</div>${seasonSummaryTable}<div class="profile-section-title"><h2>Štatistiky hráča podľa súťaží</h2><span class="muted">Z / G / A / H · vážené priemery hodnotení</span></div><div class="profile-grid">${stats||'<div class="profile-empty">Zatiaľ nie sú zadané žiadne štatistiky.</div>'}</div><p class="profile-danger-note">Všetky súhrnné hodnotenia sú počítané ako vážený priemer podľa odohratých zápasov v príslušných súťažiach a sezónach.</p>`}</div>`;
 }
+function captureProfileReturnContext(){
+ const active=['stats','finance','settings'].find(id=>!document.getElementById(id)?.classList.contains('hidden'))||currentSection||'stats';
+ const wrap=active==='finance'?document.querySelector('#finance .finance-table-wrap:hover, #finance .finance-table-wrap'):null;
+ return {section:active,scrollY:window.scrollY||0,scrollX:window.scrollX||0,tableScrollLeft:wrap?.scrollLeft||0};
+}
 function openPlayerProfile(playerId){
  const p=state.players.find(x=>x.playerId===playerId);if(!p)return;
- state.profile={playerId,mode:'view',draft:null,dirty:false};history.pushState({arcifcSection:'player',playerId},'','#player');renderPlayerProfile();
+ const returnContext=captureProfileReturnContext();
+ state.profile={playerId,mode:'view',draft:null,dirty:false,returnContext};
+ history.pushState({arcifcSection:'player',playerId,returnContext},'','#player');renderPlayerProfile();
 }
 function startPlayerEdit(){
  if(!state.profile)return;const p=state.players.find(x=>x.playerId===state.profile.playerId);if(!p)return;
@@ -2049,15 +2165,15 @@ function commitProfileDraft(){
  if(!String(state.profile.draft?.name||'').trim()){alert('Meno hráča nemôže zostať prázdne.');return;}
  const i=state.players.findIndex(x=>x.playerId===state.profile.playerId);if(i<0)return;
  state.players[i]={...state.players[i],...state.profile.draft,playerId:state.profile.playerId};
- state.profile={playerId:state.profile.playerId,mode:'view',draft:null,dirty:false};
- history.replaceState({arcifcSection:'player',playerId:state.profile.playerId},'','#player');
+ state.profile={playerId:state.profile.playerId,mode:'view',draft:null,dirty:false,returnContext:state.profile.returnContext||history.state?.returnContext};
+ history.replaceState({arcifcSection:'player',playerId:state.profile.playerId,returnContext:state.profile.returnContext},'','#player');
  autosave();renderTable();renderPlayerProfile();
 }
 function saveProfileEdits(){commitProfileDraft()}
 function discardProfileDraft(){
  if(!state.profile)return;
- state.profile={playerId:state.profile.playerId,mode:'view',draft:null,dirty:false};
- history.replaceState({arcifcSection:'player',playerId:state.profile.playerId},'','#player');
+ state.profile={playerId:state.profile.playerId,mode:'view',draft:null,dirty:false,returnContext:state.profile.returnContext||history.state?.returnContext};
+ history.replaceState({arcifcSection:'player',playerId:state.profile.playerId,returnContext:state.profile.returnContext},'','#player');
  autosave();renderPlayerProfile();
 }
 function finishProfileEditOnBack(){
@@ -2072,9 +2188,16 @@ function profileBack(){
  if(history.state&&history.state.arcifcSection==='player')history.back();else closePlayerProfile(false);
 }
 function closePlayerProfile(fromPop=false){
+ const context=state.profile?.returnContext||history.state?.returnContext||{section:'stats',scrollY:0,scrollX:0,tableScrollLeft:0};
  state.profile=null;const root=document.getElementById('profileOverlay');if(root)root.classList.add('hidden');
- if(!fromPop&&location.hash!=='#stats')history.replaceState({arcifcSection:'stats'},'','#stats');
- showSection('stats',true);renderTable();autosave();
+ const section=['stats','finance','settings'].includes(context.section)?context.section:'stats';
+ if(!fromPop)history.replaceState({arcifcSection:section},'',section==='stats'?'#stats':'#'+section);
+ showSection(section,true);if(section==='stats')renderTable();
+ requestAnimationFrame(()=>{
+  window.scrollTo(context.scrollX||0,context.scrollY||0);
+  if(section==='finance'&&context.tableScrollLeft){const wrap=document.querySelector('#finance .finance-table-wrap');if(wrap)wrap.scrollLeft=context.tableScrollLeft;}
+ });
+ autosave();
 }
 
 function setupSort(){
